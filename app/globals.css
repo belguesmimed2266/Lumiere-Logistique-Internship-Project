@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 210 11% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 15%;
+    --primary: 16 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 210 11% 15%;
+    --muted: 210 40% 97%;
+    --muted-foreground: 210 6% 46%;
+    --accent: 16 100% 97%;
+    --accent-foreground: 210 11% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 16 100% 60%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm;
+  }
+
+  .sidebar-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #fff8f6 100%);
+  }
+
+  .orange-gradient {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8a65 100%);
+  }
+
+  /* Fix badge alignment */
+  .inline-flex {
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  /* Ensure proper input sizing */
+  .h-10 {
+    height: 2.5rem !important;
+  }
+
+  /* Better spacing for cards */
+  .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+
+  /* Improved table styling */
+  .overflow-x-auto {
+    scrollbar-width: thin;
+    scrollbar-color: #e5e7eb #f9fafb;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar-track {
+    background: #f9fafb;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 3px;
+  }
+}
